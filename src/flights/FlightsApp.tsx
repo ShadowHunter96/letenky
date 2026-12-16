@@ -4,6 +4,7 @@ import '../shared/deals.css'
 import './flights.css'
 import { applyTheme, currentTheme } from '../shared/theme'
 import { SiteNav } from '../site/SiteNav'
+import { SitePromo } from '../site/SitePromo'
 import { CarrierBadge, FlightCard } from './FlightCard'
 import {
   CARRIERS, LAST_MINUTE_DAYS, cheapestFare, fareMonths, formatDate, formatDay, formatDaysUntil, formatFlightCount,
@@ -102,6 +103,7 @@ export function FlightsApp() {
         </div>
       </header>
 
+      <div className="promo-layout">
       <main>
         <section className="deals-hero">
           <p className="deals-eyebrow">Jednosměrné lety Ryanair a Wizz Air z letiště Praha</p>
@@ -312,6 +314,8 @@ export function FlightsApp() {
           </>
         )}
       </main>
+      <SitePromo />
+      </div>
 
       <footer className="deals-footer">
         <SiteNav current="letenky" />
