@@ -1,0 +1,112 @@
+name: Web
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    # Dvakrát denně (6:15 a 18:15 SEČ) se obnoví ceny letenek.
+    - cron: '15 5,17 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  update-data:
+    name: Stáhnout nové ceny letenek
+    if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      issues: write
+    outputs:
+      changed: ${{ steps.commit.outputs.changed }}
+      flights: ${{ steps.flights.outcome }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: npm ci
+      - name: Letenky z Prahy
+        id: flights
+        # An airline that cannot be read keeps its last fares and must not block the rest.
+        continue-on-error: true
+        run: |
+          cp public/data/flights.json "$RUNNER_TEMP/flights-before.json"
+          node scripts/update-flights.mjs
+      # Announces fares under 300 Kč that the previous run did not have, so each fare is announced once.
+      - name: Nové letenky do 300 Kč
+        id: flight-alert
+        # Also after a partial failure: the airline that was read has fresh fares.
+        if: steps.flights.outcome != 'skipped'
+        run: node scripts/flight-alert.mjs "$RUNNER_TEMP/flights-before.json" public/data/flights.json "$RUNNER_TEMP/flight-alert.txt"
+      # An issue assigned to the repository owner makes GitHub send a notification e-mail.
+      - name: Upozornění na nové letenky
+        if: steps.flight-alert.outputs.count > 0
+        # A failed notification must not stop saving and publishing the data.
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TITLE: ${{ steps.flight-alert.outputs.subject }}
+        run: gh issue create --title "$TITLE" --body-file "$RUNNER_TEMP/flight-alert.txt" --assignee "${{ github.repository_owner }}"
+      - id: commit
+        run: |
+          git add public/data
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Aktualizace letenek"
+            git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+  flights-status:
+    name: Kontrola načtení letenek
+    needs: update-data
+    if: needs.update-data.outputs.flights == 'failure'
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo "::error::Ceny některé aerolinky se nepodařilo načíst. Podrobnosti jsou v kroku 'Letenky z Prahy'."
+          exit 1
+
+  deploy:
+    name: Sestavit a zveřejnit web
+    needs: update-data
+    # Pushes made by the job above do not trigger a new run, so the fresh data is published here.
+    if: >-
+      ${{ !cancelled() && (
+        needs.update-data.result == 'skipped' ||
+        (needs.update-data.result == 'success' &&
+          (needs.update-data.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'))
+      ) }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+      - id: deployment
+        uses: actions/deploy-pages@v5

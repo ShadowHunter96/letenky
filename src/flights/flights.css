@@ -1,0 +1,220 @@
+/* The flights page reuses the layout and colours of the deals page (deals.css) with a sky-blue hero. */
+.flights-shell .deals-hero {
+  background:
+    radial-gradient(circle at 88% 12%, rgb(243 187 80 / 22%), transparent 34%),
+    linear-gradient(135deg, #0f2a44 0%, #1d5584 100%);
+}
+
+.flights-shell .deals-hero-text,
+.flights-shell .deals-highlight-unit {
+  color: #cfe0f0;
+}
+
+.flights-shell .deals-highlight-title {
+  color: #b5d0ea;
+}
+
+.flights-brand-mark {
+  background: #1f5f8a;
+}
+
+.carrier-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.2px;
+  white-space: nowrap;
+}
+
+.carrier-badge-ryanair {
+  color: #fff;
+  background: #073590;
+}
+
+.carrier-badge-wizzair {
+  color: #fff;
+  background: #c6007e;
+}
+
+.flights-filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px 24px;
+  margin-bottom: 16px;
+}
+
+.flights-filters .deals-chips {
+  margin-bottom: 0;
+}
+
+.flight-card {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  padding: 18px;
+  background: var(--deals-paper);
+  border: 1px solid var(--deals-line);
+  border-radius: 16px;
+  box-shadow: var(--deals-shadow);
+}
+
+.flight-card-best {
+  padding-top: 30px;
+  background: linear-gradient(180deg, var(--deals-best-from) 0%, var(--deals-paper) 46%);
+  border: 2px solid var(--deals-gold);
+  box-shadow: 0 10px 28px var(--deals-best-glow);
+}
+
+.flight-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.flight-when {
+  color: var(--deals-muted);
+  font-size: 12px;
+  font-weight: 600;
+  text-align: right;
+}
+
+.flight-when-soon {
+  color: var(--deals-sale-ink);
+  font-weight: 800;
+}
+
+.flight-card h3 {
+  margin: 0;
+  color: var(--deals-ink);
+  font-family: var(--sans-heading);
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.flight-route {
+  display: block;
+  margin-bottom: 2px;
+  color: var(--deals-faint);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+}
+
+.flight-country {
+  margin: 3px 0 0;
+  color: var(--deals-muted);
+  font-size: 13px;
+}
+
+.flight-date {
+  margin: 12px 0 0;
+  color: var(--deals-ink-soft);
+  font-size: 14px;
+}
+
+.flight-date strong {
+  margin-right: 4px;
+}
+
+.flight-price-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  margin-top: auto;
+  padding: 16px 0 12px;
+}
+
+.flight-price-note {
+  color: var(--deals-faint);
+  font-size: 12px;
+}
+
+.flights-more {
+  display: block;
+  margin: 18px auto 0;
+}
+
+.flights-table-wrap {
+  overflow-x: auto;
+  background: var(--deals-paper);
+  border: 1px solid var(--deals-line);
+  border-radius: 16px;
+  box-shadow: var(--deals-shadow);
+}
+
+.flights-table {
+  width: 100%;
+  border-collapse: collapse;
+  color: var(--deals-ink-soft);
+  font-size: 14px;
+}
+
+.flights-table th,
+.flights-table td {
+  padding: 11px 16px;
+  border-bottom: 1px solid var(--deals-line-soft);
+  text-align: left;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.flights-table thead th {
+  color: var(--deals-muted);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.flights-table tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+.flights-table tbody th {
+  color: var(--deals-ink);
+  font-weight: 700;
+}
+
+.flights-table tbody th span {
+  display: block;
+  color: var(--deals-muted);
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.flights-table-time {
+  color: var(--deals-faint);
+}
+
+.flights-table-price {
+  font-family: var(--sans-heading);
+  font-weight: 800;
+  text-align: right !important;
+}
+
+.flights-table tr.is-under .flights-table-price {
+  color: var(--deals-accent);
+}
+
+@media (max-width: 600px) {
+  .flights-table th,
+  .flights-table td {
+    padding: 10px 10px;
+  }
+
+  /* Keeps the price on screen; the booking link still leads to the right airline. */
+  .flights-table th:nth-child(2),
+  .flights-table td:nth-child(2),
+  .flights-table-time {
+    display: none;
+  }
+}
