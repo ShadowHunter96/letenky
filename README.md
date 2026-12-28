@@ -15,7 +15,7 @@ Ceny platí pro jednoho dospělého s malým příručním zavazadlem; lety s p�
 
 Workflow [`.github/workflows/pages.yml`](./.github/workflows/pages.yml) web sestaví a zveřejní při každém pushi do větve `main`, dvakrát denně (v 6:15 a 18:15 SEČ) obnoví ceny a při ručním spuštění v záložce **Actions** (**Run workflow**) udělá obojí. V repozitáři musí být v **Settings → Pages → Source** zvoleno **GitHub Actions**.
 
-Navigace na další projekty (Eurojackpot přehled, Slevy v supermarketech) je v patičce ([`SiteNav.tsx`](./src/site/SiteNav.tsx)). Vzhled a přepínač světlého a tmavého režimu sdílí se stránkou slev ([`src/shared`](./src/shared)). Projekt se původně vyvíjel v repozitáři [eurojackpot-prehled](https://github.com/ShadowHunter96/eurojackpot-prehled).
+Navigace na další projekty (Eurojackpot přehled, Slevy v supermarketech, Hlídání bot) je v patičce ([`SiteNav.tsx`](./src/site/SiteNav.tsx)). Vzhled a přepínač světlého a tmavého režimu sdílí se stránkou slev ([`src/shared`](./src/shared)). Projekt se původně vyvíjel v repozitáři [eurojackpot-prehled](https://github.com/ShadowHunter96/eurojackpot-prehled).
 
 ## Lokální spuštění
 
